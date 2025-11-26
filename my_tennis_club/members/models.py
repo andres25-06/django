@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models  # pyright: ignore[reportMissingImports]
 
 class Member(models.Model):
   Documento=models.IntegerField(null=True)
@@ -7,3 +7,6 @@ class Member(models.Model):
   phone = models.IntegerField(null=True)
   joined_date = models.DateField(null=True)
   email =models.EmailField(null=True)
+  
+  def __str__(self):
+    return f"{self.firstname} {self.lastname}" 

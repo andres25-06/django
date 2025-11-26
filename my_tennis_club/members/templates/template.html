@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template - Django</title>
+    <link rel="stylesheet" href="{% static 'template.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <!--Llamar variables de una lista-->
+        <h1 style="color:blueviolet;">Call variables from array</h1>
+
+        {% for x in fruits %}
+        <h1>{{ x }}</h1>
+        {% endfor %}
+
+        <!--Crear una nueva variable directamente en el Temolate-->
+
+        <h1 style="color:rgb(4, 200, 194);">Create variables in Template a New fuit</h1>
+
+        {% with firstname="Tobias" %}
+        <h3>Hello {{ firstname }}, how are you?</h3>
+        {% endwith %}
+
+        <!--Llamar variables desde el modelo members-->
+        <h1 style="color:rgb(229, 29, 139);">Create variables in Template a New fuit</h1>
+
+        <ul>
+            {% for x in miembros %}
+            <li>{{ x.firstname }}</li>
+            {% endfor %}
+        </ul>
+
+        <!-- Etiquetas de Django -->
+        <h1 style="color: blue;">Django Tags</h1>
+
+        <h2>Lorem Ipsum</h2>
+        {% lorem 5 p%}
+
+        {% csrf_token %}
+
+        <h2>Fecha Actual</h2>
+        <h2>{% now "Y-m-d" %}</h2>
+
+
+        <!-- Sentencia IF -->
+        <h1 style="color: blue;">If Statement</h1>
+
+
+        {% for miembro in miembros %}
+        {% if miembro.firstname == "Felipe" %}
+        <h1>Hello Admin{{miembro.firstname}}</h1>
+        {% else%}
+        <h1>Usuario no identificado</h1>
+        {% endif %}
+        {% endfor %}
+
+        <!-- Consultas de filtrado -->
+        <h1 style="color:rgb(34, 139, 34);">Nombres que empiezan con "A" (istartswith)</h1>
+        <ul>
+            {% for x in record_like_start %}
+            <li>{{ x.firstname }} (ID: {{ x.id }})</li>
+            {% endfor %}
+        </ul>
+
+        <h1 style="color:rgb(255, 140, 0);">Nombres que terminan con "S" (iendswith)</h1>
+        <ul>
+            {% for x in record_like_end %}
+            <li>{{ x.firstname }} (ID: {{ x.id }})</li>
+            {% endfor %}
+        </ul>
+
+        <h1 style="color:rgb(138, 43, 226);">Nombres que contienen "ar" (icontains)</h1>
+        <ul>
+            {% for x in record_like_contains %}
+            <li>{{ x.firstname }} (ID: {{ x.id }})</li>
+            {% endfor %}
+        </ul>
+
+        <h1 style="color:rgb(0, 191, 255);">Ordenados Ascendente (A-Z)</h1>
+        <ul>
+            {% for x in order_by_asc %}
+            <li>{{ x.firstname }} (ID: {{ x.id }})</li>
+            {% endfor %}
+        </ul>
+
+        <h1 style="color:rgb(255, 20, 147);">Ordenados Descendente (Z-A)</h1>
+        <ul>
+            {% for x in order_by_desc %}
+            <li>{{ x.firstname }} (ID: {{ x.id }})</li>
+            {% endfor %}
+        </ul>
+
+        {% include 'black_friday.html' %}
+        <img src="{% static 'members/image.png' %}" alt="amanecer">
+    </div>
+</body>
+
+</html>
